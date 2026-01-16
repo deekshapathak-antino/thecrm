@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HRMS Lite{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" data-aos="fade-right">
+            <div class="sidebar-header">
+                <h1 class="logo">
+                    <i class="material-icons">business</i>
+                    <span>HRMS LITE</span>
+                </h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard-section" class="nav-item active" data-section="dashboard">
+                    <i class="material-icons">dashboard</i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#employees-section" class="nav-item" data-section="employees">
+                    <i class="material-icons">people</i>
+                    <span>Employees</span>
+                </a>
+                <a href="#attendance-section" class="nav-item" data-section="attendance">
+                    <i class="material-icons">event</i>
+                    <span>Attendance</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 class="greeting" id="greeting">Good Morning, Admin!</h2>
+                    <p class="date" id="current-date"></p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Notifications">
+                            <i class="material-icons">notifications</i>
+                            <span class="badge">0</span>
+                        </button>
+                        <div class="user-profile">
+                            <div class="avatar">A</div>
+                            <span>Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 600,
+            easing: 'ease-out',
+            once: false,
+            offset: 50
+        });
+        
+        // Update date
+        const dateElement = document.getElementById('current-date');
+        if (dateElement) {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = `It's ${now.toLocaleDateString('en-US', options)}`;
+        }
+        
+        // Update greeting based on time
+        const greetingElement = document.getElementById('greeting');
+        if (greetingElement) {
+            const hour = new Date().getHours();
+            let greeting = 'Good Morning';
+            if (hour >= 12 && hour < 17) greeting = 'Good Afternoon';
+            else if (hour >= 17) greeting = 'Good Evening';
+            greetingElement.textContent = `${greeting}, Admin!`;
+        }
+    </script>
+</body>
+</html>

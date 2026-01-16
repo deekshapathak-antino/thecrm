@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: crm-hrms-portal
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn hrms_lite.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: crm-hrms-portal.onrender.com
+    healthCheckPath: /

@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}HRMS Lite - Dashboard{% endblock %}
+
+{% block content %}
+<!-- Dashboard Section -->
+<section id="dashboard-section" class="section active-section">
+    <div class="stats-grid" id="dashboard-stats" data-aos="fade-up">
+        <div class="stat-card stat-card-primary" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon">
+                <i class="material-icons">people</i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-label">Total Employees</h3>
+                <p class="stat-value" id="total-employees">
+                    <span class="loading-spinner-small"></span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-card-success" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon">
+                <i class="material-icons">event</i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-label">Total Attendance</h3>
+                <p class="stat-value" id="total-attendances">
+                    <span class="loading-spinner-small"></span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-card-info" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-icon">
+                <i class="material-icons">check_circle</i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-label">Present Today</h3>
+                <p class="stat-value" id="present-today">
+                    <span class="loading-spinner-small"></span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-card-warning" data-aos="fade-up" data-aos-delay="400">
+            <div class="stat-icon">
+                <i class="material-icons">trending_up</i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-label">Attendance Rate</h3>
+                <p class="stat-value" id="attendance-rate">
+                    <span class="loading-spinner-small"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" data-aos="fade-up" data-aos-delay="500">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="material-icons">history</i> Recent Attendance
+            </h3>
+        </div>
+        <div class="card-body">
+            <div id="recent-attendances">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Employee Management Section -->
+<section id="employees-section" class="section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="material-icons">people</i> Employee Management
+        </h2>
+    </div>
+    
+    <!-- Add Employee Form -->
+    <div class="card form-card" data-aos="fade-up">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="material-icons">person_add</i> Add New Employee
+            </h3>
+        </div>
+        <div class="card-body">
+            <form id="add-employee-form" class="modern-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="employee-id" class="form-label">
+                            <i class="material-icons">badge</i> Employee ID *
+                        </label>
+                        <input type="text" id="employee-id" name="employee_id" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="full-name" class="form-label">
+                            <i class="material-icons">person</i> Full Name *
+                        </label>
+                        <input type="text" id="full-name" name="full_name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="material-icons">email</i> Email Address *
+                        </label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department" class="form-label">
+                            <i class="material-icons">business</i> Department *
+                        </label>
+                        <input type="text" id="department" name="department" class="form-input" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="material-icons">add</i> Add Employee
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Employees List -->
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="material-icons">list</i> All Employees
+            </h3>
+        </div>
+        <div class="card-body">
+            <div id="employees-list">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Attendance Management Section -->
+<section id="attendance-section" class="section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="material-icons">event</i> Attendance Management
+        </h2>
+    </div>
+    
+    <!-- Mark Attendance Form -->
+    <div class="card form-card" data-aos="fade-up">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="material-icons">check_circle</i> Mark Attendance
+            </h3>
+        </div>
+        <div class="card-body">
+            <form id="mark-attendance-form" class="modern-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="attendance-employee-id" class="form-label">
+                            <i class="material-icons">badge</i> Employee ID *
+                        </label>
+                        <input type="text" id="attendance-employee-id" name="employee_id" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance-date" class="form-label">
+                            <i class="material-icons">calendar_today</i> Date *
+                        </label>
+                        <input type="date" id="attendance-date" name="date" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance-status" class="form-label">
+                            <i class="material-icons">info</i> Status *
+                        </label>
+                        <select id="attendance-status" name="status" class="form-input" required>
+                            <option value="">Select Status</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="material-icons">check</i> Mark Attendance
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Attendance Records -->
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="material-icons">history</i> Attendance Records
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="filter-section">
+                <div class="form-group filter-group">
+                    <input type="text" id="filter-employee-id" class="form-input" placeholder="Filter by Employee ID">
+                </div>
+                
+                <div class="form-group filter-group">
+                    <input type="date" id="filter-date" class="form-input" placeholder="Filter by Date">
+                </div>
+                
+                <button id="filter-attendance-btn" class="btn btn-secondary">
+                    <i class="material-icons">search</i> Filter
+                </button>
+                
+                <button id="clear-filter-btn" class="btn btn-outline">
+                    <i class="material-icons">clear</i> Clear
+                </button>
+            </div>
+            
+            <div id="attendance-list">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
