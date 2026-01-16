@@ -19,8 +19,28 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-dev-key-change-in-pro
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lambda v: [s.strip() for s in v.split(',')])
+# Get ALLOWED_HOSTS from environment or use defaults
+default_hosts = 'localhost,127.0.0.1'
+if os.environ.get('VERCEL'):
+    # Add Vercel domains when running on Vercel
+    default_hosts += ',*.vercel.app,*.vercel.app'
+    vercel_url = os.environ.get('VERCEL_URL')
+    if vercel_url:
+        default_hosts += f',{vercel_url}'
 
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default=default_hosts, cast=lambda v: [s.strip() for s in v.split(',')])
+
+# CSRF Trusted Origins for Vercel
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=lambda v: [s.strip() for s in v.split(',') if s.strip()])
+if os.environ.get('VERCEL'):
+    # Add Vercel domains automatically
+    vercel_url = os.environ.get('VERCEL_URL')
+    if vercel_url:
+        CSRF_TRUSTED_ORIGINS.append(f'https://{vercel_url}')
+    # Also add common Vercel patterns
+    CSRF_TRUSTED_ORIGINS.extend([
+        'https://*.vercel.app',
+    ])
 
 # Application definition
 

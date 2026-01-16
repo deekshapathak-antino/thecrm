@@ -16,15 +16,5 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'hrms_lite.settings')
 # Import Django WSGI application
 from django.core.wsgi import get_wsgi_application
 
-# Get WSGI application
+# Get WSGI application - this is what Vercel will use
 application = get_wsgi_application()
-
-# Vercel handler function
-def handler(request):
-    """
-    Vercel serverless function handler
-    Converts Vercel request to WSGI-compatible format
-    """
-    from vercel import wsgi
-    
-    return wsgi.application(request, application)
