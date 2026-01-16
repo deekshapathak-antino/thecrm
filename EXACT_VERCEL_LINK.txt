@@ -1,0 +1,42 @@
+==========================================
+EXACT VERCEL LINK TO ADD YOUR PROJECT
+==========================================
+
+MAIN LINK (After Login):
+https://vercel.com/new
+
+DIRECT LINK TO YOUR REPO:
+https://vercel.com/new?import=github&repo=deekshapathak-antino/crm_test
+
+SIGN UP / LOGIN:
+https://vercel.com/signup
+
+YOUR GITHUB REPOSITORY:
+https://github.com/deekshapathak-antino/crm_test
+
+==========================================
+STEPS:
+==========================================
+
+1. Go to: https://vercel.com/signup
+   - Click "Continue with GitHub"
+   - Authorize Vercel
+
+2. Go to: https://vercel.com/new
+   - OR use direct link above
+   - Find "crm_test" repository
+   - Click "Import"
+
+3. Add Environment Variables:
+   SECRET_KEY = d$)^ogz_s+r@4=oj)pufg8uhd*cz)hk$t7(^=(j4ws!2qfr-e0
+   DEBUG = False
+   ALLOWED_HOSTS = *.vercel.app
+   DATABASE_URL = [Your Supabase connection string]
+
+4. Click "Deploy"
+
+5. Wait 2-5 minutes
+
+6. Get your live URL! 🎉
+
+==========================================

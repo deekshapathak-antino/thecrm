@@ -1,0 +1,44 @@
+==========================================
+FINAL DEPLOYMENT STEPS - COPY & PASTE
+==========================================
+
+1. PUSH CODE TO GITHUB:
+   cd /home/deeksha/Downloads/crm/Deekshaaaa
+   git add .
+   git commit -m "Ready for Vercel"
+   git push origin main
+
+2. GET DATABASE (Supabase):
+   - Go to: https://supabase.com
+   - Create project → Copy DATABASE_URL
+   - Replace [YOUR-PASSWORD] with actual password
+
+3. DEPLOY TO VERCEL:
+   - Go to: https://vercel.com/new?import=github&repo=deekshapathak-antino/crm_test
+   - Sign in with GitHub
+   - Click "Import" on crm_test
+   - Add 4 Environment Variables:
+     * SECRET_KEY = d$)^ogz_s+r@4=oj)pufg8uhd*cz)hk$t7(^=(j4ws!2qfr-e0
+     * DEBUG = False
+     * ALLOWED_HOSTS = *.vercel.app
+     * DATABASE_URL = [Your Supabase connection string]
+   - Click "Deploy"
+
+4. RUN MIGRATIONS:
+   sudo apt install -y nodejs npm
+   sudo npm install -g vercel
+   cd /home/deeksha/Downloads/crm/Deekshaaaa
+   vercel login
+   vercel link
+   vercel env pull .env.local
+   source venv_new/bin/activate
+   pip install psycopg2-binary dj-database-url
+   python manage.py migrate
+
+5. ACCESS YOUR LIVE URL:
+   Vercel will show: https://[project-name].vercel.app
+
+==========================================
+YOUR VERCEL URL WILL BE:
+https://[your-project-name].vercel.app
+==========================================
