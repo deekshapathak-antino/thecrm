@@ -21,26 +21,39 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 
 # Get ALLOWED_HOSTS from environment or use defaults
 default_hosts = 'localhost,127.0.0.1'
-if os.environ.get('VERCEL'):
+
+# Vercel configuration - automatically detect and add Vercel domains
+if os.environ.get('VERCEL') or os.environ.get('VERCEL_URL'):
     # Add Vercel domains when running on Vercel
-    default_hosts += ',*.vercel.app,*.vercel.app'
+    default_hosts += ',*.vercel.app'
     vercel_url = os.environ.get('VERCEL_URL')
     if vercel_url:
-        default_hosts += f',{vercel_url}'
+        # Remove https:// if present and add to allowed hosts
+        clean_url = vercel_url.replace('https://', '').replace('http://', '')
+        default_hosts += f',{clean_url}'
+    # Also check for VERCEL_ENV
+    if os.environ.get('VERCEL_ENV'):
+        default_hosts += ',*.vercel.app'
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default=default_hosts, cast=lambda v: [s.strip() for s in v.split(',')])
+# Get ALLOWED_HOSTS from config, with Vercel support
+allowed_hosts_config = config('ALLOWED_HOSTS', default=default_hosts, cast=lambda v: [s.strip() for s in v.split(',') if s.strip()])
+ALLOWED_HOSTS = allowed_hosts_config
 
 # CSRF Trusted Origins for Vercel
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=lambda v: [s.strip() for s in v.split(',') if s.strip()])
-if os.environ.get('VERCEL'):
-    # Add Vercel domains automatically
+
+# Automatically add Vercel domains to CSRF_TRUSTED_ORIGINS
+if os.environ.get('VERCEL') or os.environ.get('VERCEL_URL'):
     vercel_url = os.environ.get('VERCEL_URL')
     if vercel_url:
-        CSRF_TRUSTED_ORIGINS.append(f'https://{vercel_url}')
-    # Also add common Vercel patterns
-    CSRF_TRUSTED_ORIGINS.extend([
-        'https://*.vercel.app',
-    ])
+        # Ensure URL has https://
+        if not vercel_url.startswith('http'):
+            CSRF_TRUSTED_ORIGINS.append(f'https://{vercel_url}')
+        else:
+            CSRF_TRUSTED_ORIGINS.append(vercel_url)
+    # Add wildcard for all Vercel apps
+    if 'https://*.vercel.app' not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
 
 # Application definition
 
